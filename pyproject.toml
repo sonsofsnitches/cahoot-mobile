@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cahoot-mobile"
+version = "0.1.0"
+description = "Mobile tmux chat client for Cahoot mission-control"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Cahoot Contributors" }]
+dependencies = ["websockets>=12.0"]
+
+[project.optional-dependencies]
+discovery = ["zeroconf>=0.131"]
+prompt = ["prompt_toolkit>=3.0"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.5", "mypy>=1.10", "websockets>=12.0"]
+
+[project.scripts]
+cahoot-client = "cahoot_mobile.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["cahoot_mobile"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "ASYNC", "RUF", "SIM", "C4"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = "zeroconf"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = ["error"]
